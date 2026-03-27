@@ -3,9 +3,9 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace ControlInventario.Models
 {
-    public partial class ControlFarmaclinicContext : DbContext
+    public partial class ControlNeuroPosContext : DbContext
     {
-        public ControlFarmaclinicContext(DbContextOptions<ControlFarmaclinicContext> options)
+        public ControlNeuroPosContext(DbContextOptions<ControlNeuroPosContext> options)
             : base(options)
         {
         }

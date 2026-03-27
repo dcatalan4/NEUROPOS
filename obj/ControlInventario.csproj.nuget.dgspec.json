@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\VICTUS\\Desktop\\FarmaClinic\\ControlInventario\\ControlInventario\\ControlInventario.csproj": {}
+    "C:\\Users\\VICTUS\\Desktop\\ControlInventario\\ControlInventario\\ControlInventario.csproj": {}
   },
   "projects": {
-    "C:\\Users\\VICTUS\\Desktop\\FarmaClinic\\ControlInventario\\ControlInventario\\ControlInventario.csproj": {
+    "C:\\Users\\VICTUS\\Desktop\\ControlInventario\\ControlInventario\\ControlInventario.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\VICTUS\\Desktop\\FarmaClinic\\ControlInventario\\ControlInventario\\ControlInventario.csproj",
+        "projectUniqueName": "C:\\Users\\VICTUS\\Desktop\\ControlInventario\\ControlInventario\\ControlInventario.csproj",
         "projectName": "ControlInventario",
-        "projectPath": "C:\\Users\\VICTUS\\Desktop\\FarmaClinic\\ControlInventario\\ControlInventario\\ControlInventario.csproj",
+        "projectPath": "C:\\Users\\VICTUS\\Desktop\\ControlInventario\\ControlInventario\\ControlInventario.csproj",
         "packagesPath": "C:\\Users\\VICTUS\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\VICTUS\\Desktop\\FarmaClinic\\ControlInventario\\ControlInventario\\obj\\",
+        "outputPath": "C:\\Users\\VICTUS\\Desktop\\ControlInventario\\ControlInventario\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

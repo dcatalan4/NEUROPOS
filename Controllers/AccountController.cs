@@ -10,9 +10,9 @@ namespace ControlInventario.Controllers
 {
     public class AccountController : Controller
     {
-        private readonly ControlFarmaclinicContext _context;
+        private readonly ControlNeuroPosContext _context;
 
-        public AccountController(ControlFarmaclinicContext context)
+        public AccountController(ControlNeuroPosContext context)
         {
             _context = context;
         }

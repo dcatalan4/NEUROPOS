@@ -1,7 +1,7 @@
 version: '3.8'
 
 services:
-  farmaclinic:
+  neurapos:
     build: .
     ports:
       - "8080:8080"
@@ -11,24 +11,24 @@ services:
     depends_on:
       - postgres
     networks:
-      - farmaclinic-network
+      - neurapos-network
 
   postgres:
     image: postgres:15-alpine
     environment:
-      POSTGRES_DB: farmaclinic
-      POSTGRES_USER: farmaclinic_user
-      POSTGRES_PASSWORD: farmaclinic_password
+      POSTGRES_DB: neurapos
+      POSTGRES_USER: neurapos_user
+      POSTGRES_PASSWORD: neurapos_password
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
-      - farmaclinic-network
+      - neurapos-network
 
 volumes:
   postgres_data:
 
 networks:
-  farmaclinic-network:
+  neurapos-network:
     driver: bridge

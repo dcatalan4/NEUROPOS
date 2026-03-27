@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "0G7KFSSqqoE=",
+  "dgSpecHash": "U2Wyd5Ui7Zw=",
   "success": true,
-  "projectFilePath": "C:\\Users\\VICTUS\\Desktop\\FarmaClinic\\ControlInventario\\ControlInventario\\ControlInventario.csproj",
+  "projectFilePath": "C:\\Users\\VICTUS\\Desktop\\ControlInventario\\ControlInventario\\ControlInventario.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\VICTUS\\.nuget\\packages\\humanizer\\2.14.1\\humanizer.2.14.1.nupkg.sha512",
     "C:\\Users\\VICTUS\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
@@ -168,9 +168,9 @@
       "code": "NU1603",
       "level": "Warning",
       "message": "ControlInventario depende de Npgsql.EntityFrameworkCore.PostgreSQL (>= 8.0.23), pero no se encontró Npgsql.EntityFrameworkCore.PostgreSQL 8.0.23. Npgsql.EntityFrameworkCore.PostgreSQL 9.0.0 se resolvió en su lugar.",
-      "projectPath": "C:\\Users\\VICTUS\\Desktop\\FarmaClinic\\ControlInventario\\ControlInventario\\ControlInventario.csproj",
+      "projectPath": "C:\\Users\\VICTUS\\Desktop\\ControlInventario\\ControlInventario\\ControlInventario.csproj",
       "warningLevel": 1,
-      "filePath": "C:\\Users\\VICTUS\\Desktop\\FarmaClinic\\ControlInventario\\ControlInventario\\ControlInventario.csproj",
+      "filePath": "C:\\Users\\VICTUS\\Desktop\\ControlInventario\\ControlInventario\\ControlInventario.csproj",
       "libraryId": "Npgsql.EntityFrameworkCore.PostgreSQL",
       "targetGraphs": [
         "net8.0"

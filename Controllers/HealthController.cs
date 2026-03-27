@@ -14,7 +14,7 @@ namespace ControlInventario.Controllers
                 status = "healthy",
                 timestamp = DateTime.UtcNow,
                 version = "1.0.0",
-                service = "FarmaClinic API"
+                service = "NEUROPOS API"
             });
         }
     }

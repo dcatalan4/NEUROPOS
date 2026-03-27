@@ -16,9 +16,9 @@ namespace ControlInventario.Services
 
     public class SaldoCajaService : ISaldoCajaService
     {
-        private readonly ControlFarmaclinicContext _context;
+        private readonly ControlNeuroPosContext _context;
 
-        public SaldoCajaService(ControlFarmaclinicContext context)
+        public SaldoCajaService(ControlNeuroPosContext context)
         {
             _context = context;
         }
