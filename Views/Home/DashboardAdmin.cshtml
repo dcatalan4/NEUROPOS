@@ -278,10 +278,38 @@
                 </div>
             </div>
         </div>
+
+        <!-- Margen de Ganancia Bruto IA -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Margen Ganancia Bruto IA</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                <span id="margenGanancia">0.0%</span>
+                            </div>
+                            <div class="text-xs text-gray-500">Análisis inteligente de rentabilidad</div>
+                        </div>
+                        <div class="col-auto">
+                            <button id="analizarMargenGanancia" class="btn btn-warning btn-sm">
+                                <i class="fas fa-chart-line"></i> Analizar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Contenedor Horizontal para Resultados de Predicción IA -->
     <div id="prediccionVentasResult" class="row mt-4" style="display: none;">
+        <!-- Los resultados se insertarán aquí dinámicamente -->
+    </div>
+
+    <!-- Contenedor Horizontal para Resultados de Análisis de Ganancias IA -->
+    <div id="analisisGananciasResult" class="row mt-4" style="display: none;">
         <!-- Los resultados se insertarán aquí dinámicamente -->
     </div>
 
@@ -404,7 +432,10 @@
                                             <h6 class="m-0 font-weight-bold text-success">
                                                 <i class="fas fa-brain"></i> Análisis Completo de Ventas con IA
                                             </h6>
-                                            <span class="badge bg-success">Confianza: ${data.confianza || 'N/A'}%</span>
+                                            <div>
+                                                <span class="badge bg-success me-2">Confianza: ${data.confianza || 'N/A'}%</span>
+                                                <button type="button" class="btn-close btn-close-black" onclick="$('#prediccionVentasResult').hide();"></button>
+                                            </div>
                                         </div>
                                         <div class="card-body">
                                             <!-- Métricas Principales -->
@@ -497,6 +528,174 @@
                     },
                     error: function(xhr, status, error) {
                         $('#prediccionVentasResult').html(`<div class="alert alert-danger">Error: ${error}</div>`);
+                    }
+                });
+            });
+
+            // Análisis de Margen de Ganancia Bruto IA
+            $('#analizarMargenGanancia').click(function() {
+                $('#analisisGananciasResult').html(`
+                    <div class="alert alert-info">
+                        <div class="d-flex align-items-center">
+                            <div class="spinner-border spinner-border-sm me-2" role="status">
+                                <span class="visually-hidden">Analizando...</span>
+                            </div>
+                            <span>Analizando rentabilidad y márgenes de ganancia con IA...</span>
+                        </div>
+                    </div>
+                `);
+
+                $.ajax({
+                    url: '/IA/AnalizarMargenGananciaIA',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: '{}',
+                    success: function(response) {
+                        if (response.success) {
+                            var data = response.data;
+                            
+                            // Actualizar los valores en la tarjeta
+                            $('#margenGanancia').text((data.margenGeneral || '0.0') + '%');
+                            
+                            // Mostrar resultados detallados en contenedor horizontal adaptable
+                            var html = `
+                                <div class="col-12">
+                                    <div class="card shadow mb-4 border-left-warning">
+                                        <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                                            <h6 class="m-0 font-weight-bold text-warning">
+                                                <i class="fas fa-chart-line"></i> Análisis Completo de Ganancias con IA
+                                            </h6>
+                                            <div>
+                                                <span class="badge bg-warning me-2">Confianza: ${data.confianza || 'N/A'}%</span>
+                                                <button type="button" class="btn-close btn-close-black" onclick="$('#analisisGananciasResult').hide();"></button>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <!-- Métricas Principales -->
+                                            <div class="row mb-4">
+                                                <div class="col-lg-3 col-md-6 mb-3">
+                                                    <div class="card bg-warning text-white h-100">
+                                                        <div class="card-body text-center">
+                                                            <h5 class="card-title">Margen General</h5>
+                                                            <h3 class="mb-0">${data.margenGeneral || '0.0'}%</h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-6 mb-3">
+                                                    <div class="card bg-success text-white h-100">
+                                                        <div class="card-body text-center">
+                                                            <h5 class="card-title">Ganancia Bruta</h5>
+                                                            <h3 class="mb-0">Q ${data.totalGanancia?.toFixed(2) || '0.00'}</h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-6 mb-3">
+                                                    <div class="card bg-info text-white h-100">
+                                                        <div class="card-body text-center">
+                                                            <h5 class="card-title">Ventas Totales</h5>
+                                                            <h3 class="mb-0">Q ${data.totalVentas?.toFixed(2) || '0.00'}</h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-6 mb-3">
+                                                    <div class="card bg-primary text-white h-100">
+                                                        <div class="card-body text-center">
+                                                            <h5 class="card-title">Costo Total</h5>
+                                                            <h3 class="mb-0">Q ${data.totalCostos?.toFixed(2) || '0.00'}</h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Insights -->
+                                            <div class="row mb-4">
+                                                <div class="col-12">
+                                                    <h6 class="mb-3"><i class="fas fa-lightbulb text-warning"></i> Insights de la IA:</h6>
+                                                    <div class="row">
+                                                        ${data.insights?.map((insight, index) => `
+                                                            <div class="col-md-6 mb-2">
+                                                                <div class="alert alert-warning alert-sm mb-2">
+                                                                    <i class="fas fa-info-circle"></i> ${insight}
+                                                                </div>
+                                                            </div>
+                                                        `).join('') || '<div class="col-12"><p class="text-muted">No se generaron insights</p></div>'}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Productos Más Rentables -->
+                                            <div class="row mb-4">
+                                                <div class="col-12">
+                                                    <h6 class="mb-3"><i class="fas fa-trophy text-success"></i> Productos Más Rentables:</h6>
+                                                    <div class="row">
+                                                        ${data.productosTop?.map(producto => `
+                                                            <div class="col-lg-4 col-md-6 mb-3">
+                                                                <div class="card border-success h-100">
+                                                                    <div class="card-body p-3">
+                                                                        <div class="d-flex justify-content-between align-items-start">
+                                                                            <div>
+                                                                                <strong>${producto.nombre}</strong>
+                                                                                <div class="text-muted small mt-1">
+                                                                                    <i class="fas fa-chart-line"></i> Ganancia: Q ${producto.ganancia?.toFixed(2) || '0.00'}
+                                                                                </div>
+                                                                                <div class="text-muted small">
+                                                                                    <i class="fas fa-percentage"></i> Margen: ${producto.margen || '0.0'}%
+                                                                                </div>
+                                                                                <div class="text-muted small">
+                                                                                    <i class="fas fa-box"></i> Unidades: ${producto.cantidad || 0}
+                                                                                </div>
+                                                                            </div>
+                                                                            <span class="badge bg-success">Top Rentable</span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        `).join('') || '<div class="col-12"><p class="text-muted">No se identificaron productos rentables</p></div>'}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Productos con Baja Ganancia -->
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <h6 class="mb-3"><i class="fas fa-exclamation-triangle text-danger"></i> Productos con Baja Rentabilidad:</h6>
+                                                    <div class="row">
+                                                        ${data.productosBajaGanancia?.map(producto => `
+                                                            <div class="col-lg-4 col-md-6 mb-3">
+                                                                <div class="card border-danger h-100">
+                                                                    <div class="card-body p-3">
+                                                                        <div class="d-flex justify-content-between align-items-start">
+                                                                            <div>
+                                                                                <strong>${producto.nombre}</strong>
+                                                                                <div class="text-muted small mt-1">
+                                                                                    <i class="fas fa-percentage"></i> Margen: ${producto.margen || '0.0'}%
+                                                                                </div>
+                                                                                <div class="text-warning small mt-1">
+                                                                                    <i class="fas fa-lightbulb"></i> ${producto.recomendacion || 'Revisar estrategia'}
+                                                                                </div>
+                                                                            </div>
+                                                                            <span class="badge bg-danger">Baja Rentabilidad</span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        `).join('') || '<div class="col-12"><p class="text-muted">Todos los productos tienen buena rentabilidad</p></div>'}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                            
+                            // Mostrar el contenedor y insertar el HTML
+                            $('#analisisGananciasResult').show().html(html);
+                        } else {
+                            $('#analisisGananciasResult').html(`<div class="alert alert-danger">${response.error}</div>`);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        $('#analisisGananciasResult').html(`<div class="alert alert-danger">Error: ${error}</div>`);
                     }
                 });
             });

@@ -40,6 +40,11 @@ namespace ControlInventario.Models
         public int ProductosSinStock { get; set; }
         public decimal CrecimientoVentasMes { get; set; }
         public decimal CrecimientoMontoMes { get; set; }
+        
+        // Margen de Ganancia Bruto
+        public decimal MargenGananciaBruto { get; set; }
+        public decimal GananciaBrutaTotal { get; set; }
+        public decimal CostoTotal { get; set; }
     }
 
     public class DashboardVendedorViewModel

@@ -10,6 +10,8 @@ namespace ControlInventario.Services
     {
         Task<PrediccionInventarioResponse> PredecirInventarioAsync(PrediccionInventarioRequest request);
         Task<AsistenteVentasResponse> AsistenteVentasAsync(AsistenteVentasRequest request);
+        Task<string> AnalizarMargenGananciaAsync(string datosVentas);
+        Task<string> PredecirVentasAsync(string datosVentas);
     }
 
     public class GeminiService : IGeminiService
@@ -100,6 +102,100 @@ Responde en formato JSON con:
             
             // Parsear respuesta y retornar
             return JsonSerializer.Deserialize<AsistenteVentasResponse>(response);
+        }
+
+        public async Task<string> AnalizarMargenGananciaAsync(string datosVentas)
+        {
+            var prompt = $@"
+Eres un experto en análisis financiero y negocios. Analiza los siguientes datos de ventas y proporciona insights detallados sobre márgenes de ganancia:
+
+{datosVentas}
+
+Analiza estos datos y proporciona:
+1. Evaluación general del margen de ganancia
+2. Identificación de productos más rentables
+3. Detección de productos con baja rentabilidad
+4. Recomendaciones estratégicas específicas
+5. Insights accionables para mejorar la rentabilidad
+
+Responde en formato JSON con esta estructura:
+{{
+  ""margenGeneral"": number,
+  ""evaluacion"": ""string"",
+  ""productosTop"": [
+    {{
+      ""nombre"": ""string"",
+      ""ganancia"": number,
+      ""margen"": number,
+      ""cantidad"": number,
+      ""analisis"": ""string""
+    }}
+  ],
+  ""productosBajaGanancia"": [
+    {{
+      ""nombre"": ""string"",
+      ""margen"": number,
+      ""recomendacion"": ""string""
+    }}
+  ],
+  ""insights"": [
+    ""string"",
+    ""string""
+  ],
+  ""recomendacionesEstrategicas"": [
+    ""string"",
+    ""string"",
+    ""string""
+  ],
+  ""confianza"": ""string""
+}}";
+
+            // Llamar a Gemini API
+            return await CallGeminiAsync(prompt);
+        }
+
+        public async Task<string> PredecirVentasAsync(string datosVentas)
+        {
+            var prompt = $@"
+Eres un experto en análisis de ventas y predicciones comerciales. Analiza los siguientes datos históricos de ventas y proporciona predicciones precisas:
+
+{datosVentas}
+
+Analiza estos datos y proporciona:
+1. Predicción de ventas para mañana
+2. Predicción de ventas para la próxima semana
+3. Identificación de productos con mayor potencial de ventas
+4. Tendencias y patrones de comportamiento
+5. Recomendaciones estratégicas para maximizar ventas
+
+Responde en formato JSON con esta estructura:
+{{
+  ""ventasManana"": number,
+  ""ventasSemana"": number,
+  ""tendencia"": ""string"",
+  ""productosTop"": [
+    {{
+      ""nombre"": ""string"",
+      ""prediccion"": number,
+      ""razon"": ""string""
+    }}
+  ],
+  ""insights"": [
+    ""string"",
+    ""string"",
+    ""string"",
+    ""string""
+  ],
+  ""recomendaciones"": [
+    ""string"",
+    ""string"",
+    ""string""
+  ],
+  ""confianza"": ""string""
+}}";
+
+            // Llamar a Gemini API
+            return await CallGeminiAsync(prompt);
         }
 
         private async Task<string> CallGeminiAsync(string prompt)
