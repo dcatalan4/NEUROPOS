@@ -1,0 +1,135 @@
+@{
+    ViewData["Title"] = "Predicción de Ventas IA";
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Predicción de Ventas con IA</h1>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-brain"></i> Análisis Inteligente de Ventas
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <p class="text-muted">
+                                <i class="fas fa-info-circle"></i> 
+                                Analiza todo el inventario con IA para predecir ventas de los próximos 7 días.
+                                La IA considerará patrones históricos, estacionalidad y tendencias actuales.
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <button id="prediccionVentasIA" class="btn btn-success btn-lg">
+                                <i class="fas fa-robot"></i> Analizar con IA
+                            </button>
+                        </div>
+                    </div>
+                    <div id="prediccionVentasResult" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('#prediccionVentasIA').click(function() {
+                $('#prediccionVentasResult').html(`
+                    <div class="alert alert-info">
+                        <div class="d-flex align-items-center">
+                            <div class="spinner-border spinner-border-sm me-2" role="status">
+                                <span class="visually-hidden">Analizando...</span>
+                            </div>
+                            <span>Analizando inventario completo con IA...</span>
+                        </div>
+                    </div>
+                `);
+
+                $.ajax({
+                    url: '/IA/PredecirVentasIA',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: '{}',
+                    success: function(response) {
+                        if (response.success) {
+                            var data = response.data;
+                            var html = `
+                                <div class="alert alert-success">
+                                    <h6><i class="fas fa-brain"></i> Análisis Completo de Ventas con IA</h6>
+                                    <div class="row mt-3">
+                                        <div class="col-md-3">
+                                            <div class="card bg-primary text-white">
+                                                <div class="card-body text-center">
+                                                    <h5 class="card-title">Ventas Mañana</h5>
+                                                    <h3>Q ${data.ventasManana?.toFixed(2) || '0.00'}</h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="card bg-success text-white">
+                                                <div class="card-body text-center">
+                                                    <h5 class="card-title">Ventas Semana</h5>
+                                                    <h3>Q ${data.ventasSemana?.toFixed(2) || '0.00'}</h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="card bg-info text-white">
+                                                <div class="card-body text-center">
+                                                    <h5 class="card-title">Productos Top</h5>
+                                                    <h3>${data.productosTop?.length || 0}</h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="card bg-warning text-white">
+                                                <div class="card-body text-center">
+                                                    <h5 class="card-title">Confianza IA</h5>
+                                                    <h3>${data.confianza || 'N/A'}%</h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3">
+                                        <h6><i class="fas fa-lightbulb"></i> Insights de la IA:</h6>
+                                        <ul class="list-group">
+                                            ${data.insights?.map(insight => `<li class="list-group-item">${insight}</li>`).join('') || '<li class="list-group-item">No se generaron insights</li>'}
+                                        </ul>
+                                    </div>
+                                    <div class="mt-3">
+                                        <h6><i class="fas fa-chart-line"></i> Productos con Mayor Demanda:</h6>
+                                        <div class="row">
+                                            ${data.productosTop?.map(producto => `
+                                                <div class="col-md-4 mb-2">
+                                                    <div class="card border-success">
+                                                        <div class="card-body p-2">
+                                                            <strong>${producto.nombre}</strong><br>
+                                                            <small class="text-muted">Predicción: ${producto.prediccion} unidades</small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            `).join('') || '<div class="col-12"><p class="text-muted">No se identificaron productos top</p></div>'}
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                            $('#prediccionVentasResult').html(html);
+                        } else {
+                            $('#prediccionVentasResult').html(`<div class="alert alert-danger">${response.error}</div>`);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        $('#prediccionVentasResult').html(`<div class="alert alert-danger">Error: ${error}</div>`);
+                    }
+                });
+            });
+        });
+    </script>
+}
