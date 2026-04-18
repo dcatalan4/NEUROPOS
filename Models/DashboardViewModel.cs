@@ -21,7 +21,11 @@ namespace ControlInventario.Models
         public decimal SaldoCajaPrincipal { get; set; }
         public int CajasActivas { get; set; }
 
-        // Productos m·s vendidos
+        // Usuarios
+        public int UsuariosActivos { get; set; }
+        public int TotalUsuarios { get; set; }
+
+        // Productos m√°s vendidos
         public List<ProductoTop> ProductosMasVendidos { get; set; } = new();
 
         // Ventas recientes

@@ -73,6 +73,9 @@ builder.Services.AddScoped<IMovimientoCajaService, MovimientoCajaService>();
 // Agregar servicio de background para cierre diario (más eficiente que middleware)
 builder.Services.AddHostedService<CierreDiarioBackgroundService>();
 
+// Agregar después de los servicios existentes (línea 74) IA
+builder.Services.AddScoped<IGeminiService, GeminiService>();
+
 var app = builder.Build();
 
 // Configurar el pipeline HTTP

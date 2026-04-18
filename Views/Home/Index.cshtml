@@ -88,6 +88,91 @@
         </div>
     </div>
 
+    <!-- Predicción de Ventas IA -->
+    <div class="row">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Predicción de Ventas IA</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                <span id="ventasManana">Q 0.00</span> mañana
+                            </div>
+                            <div class="text-xs text-gray-500">Análisis inteligente de inventario</div>
+                        </div>
+                        <div class="col-auto">
+                            <button id="prediccionVentasIA" class="btn btn-success btn-sm">
+                                <i class="fas fa-brain"></i> Analizar
+                            </button>
+                        </div>
+                    </div>
+                    <div id="prediccionVentasResult" class="mt-2"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Usuarios -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Usuarios</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.UsuariosActivos/@Model.TotalUsuarios</div>
+                            <div class="text-xs text-gray-500">Activos/Total</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Valor Inventario -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Valor Inventario</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">Q @Model.ValorTotalInventario.ToString("N2")</div>
+                            <div class="text-xs text-gray-500">Valor total de productos</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-boxes fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Crecimiento Ventas -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Crecimiento Ventas</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                <i class="fas fa-arrow-down text-danger"></i> 100.0%
+                            </div>
+                            <div class="text-xs text-gray-500">vs mes anterior</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-chart-line fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Estadísticas Adicionales y Tablas -->
     <div class="row">
         <!-- Ventas del Mes -->
@@ -208,6 +293,115 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Actualizar el dashboard cada 30 segundos
+            setInterval(function() {
+                location.reload();
+            }, 30000);
+
+            // Predicción de Ventas IA
+            $('#prediccionVentasIA').click(function() {
+                $('#prediccionVentasResult').html(`
+                    <div class="alert alert-info">
+                        <div class="d-flex align-items-center">
+                            <div class="spinner-border spinner-border-sm me-2" role="status">
+                                <span class="visually-hidden">Analizando...</span>
+                            </div>
+                            <span>Analizando inventario completo con IA...</span>
+                        </div>
+                    </div>
+                `);
+
+                $.ajax({
+                    url: '/IA/PredecirVentasIA',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: '{}',
+                    success: function(response) {
+                        if (response.success) {
+                            var data = response.data;
+                            
+                            // Actualizar los valores en la tarjeta
+                            $('#ventasManana').text('Q ' + (data.ventasManana?.toFixed(2) || '0.00'));
+                            $('#ventasSemana').text('Q ' + (data.ventasSemana?.toFixed(2) || '0.00'));
+                            
+                            // Mostrar resultados detallados
+                            var html = `
+                                <div class="alert alert-success">
+                                    <h6><i class="fas fa-brain"></i> Análisis Completo de Ventas con IA</h6>
+                                    <div class="row mt-3">
+                                        <div class="col-md-3">
+                                            <div class="card bg-primary text-white">
+                                                <div class="card-body text-center">
+                                                    <h5 class="card-title">Ventas Mañana</h5>
+                                                    <h3>Q ${data.ventasManana?.toFixed(2) || '0.00'}</h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="card bg-success text-white">
+                                                <div class="card-body text-center">
+                                                    <h5 class="card-title">Ventas Semana</h5>
+                                                    <h3>Q ${data.ventasSemana?.toFixed(2) || '0.00'}</h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="card bg-info text-white">
+                                                <div class="card-body text-center">
+                                                    <h5 class="card-title">Productos Top</h5>
+                                                    <h3>${data.productosTop?.length || 0}</h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="card bg-warning text-white">
+                                                <div class="card-body text-center">
+                                                    <h5 class="card-title">Confianza IA</h5>
+                                                    <h3>${data.confianza || 'N/A'}%</h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3">
+                                        <h6><i class="fas fa-lightbulb"></i> Insights de la IA:</h6>
+                                        <ul class="list-group">
+                                            ${data.insights?.map(insight => `<li class="list-group-item">${insight}</li>`).join('') || '<li class="list-group-item">No se generaron insights</li>'}
+                                        </ul>
+                                    </div>
+                                    <div class="mt-3">
+                                        <h6><i class="fas fa-chart-line"></i> Productos con Mayor Demanda:</h6>
+                                        <div class="row">
+                                            ${data.productosTop?.map(producto => `
+                                                <div class="col-md-4 mb-2">
+                                                    <div class="card border-success">
+                                                        <div class="card-body p-2">
+                                                            <strong>${producto.nombre}</strong><br>
+                                                            <small class="text-muted">Predicción: ${producto.prediccion} unidades</small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            `).join('') || '<div class="col-12"><p class="text-muted">No se identificaron productos top</p></div>'}
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                            $('#prediccionVentasResult').html(html);
+                        } else {
+                            $('#prediccionVentasResult').html(`<div class="alert alert-danger">${response.error}</div>`);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        $('#prediccionVentasResult').html(`<div class="alert alert-danger">Error: ${error}</div>`);
+                    }
+                });
+            });
+        });
+    </script>
+}
 
 <style>
     .border-left-primary {
